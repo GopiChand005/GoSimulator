@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  touch-action: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #91d9ff;
+  color: white;
+  font: 700 15px system-ui;
+  --ink: #102033eb;
+  --mint: #54ffcf;
+  --gap: 22px;
+}
+body > canvas:first-child {
+  display: block;
+}
+header,
+nav,
+footer,
+aside,
+#map,
+main,
+#touch {
+  position: fixed;
+}
+header,
+nav {
+  top: var(--gap);
+}
+header,
+#map {
+  left: var(--gap);
+}
+header,
+aside,
+footer,
+#map {
+  pointer-events: none;
+}
+.logo {
+  font: bold italic 23px Arial;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 5px #14345777;
+  margin-bottom: 8px;
+}
+.logo i {
+  color: #ffea50;
+  font-weight: 1000;
+}
+.bar,
+#zone,
+#lap,
+footer,
+aside,
+article,
+button,
+#map {
+  background: var(--ink);
+  box-shadow: 0 4px 15px #11274329;
+  border: 1px solid #ffffff36;
+  border-radius: 15px;
+}
+.bar,
+nav {
+  display: flex;
+  gap: 9px;
+}
+.bar {
+  padding: 10px 16px;
+  font-size: 19px;
+  align-items: center;
+}
+b,
+#zone,
+small {
+  color: var(--mint);
+}
+strong {
+  color: #ffda52;
+  border-left: 1px solid #ffffff45;
+  padding-left: 12px;
+}
+#zone,
+#lap {
+  margin-top: 6px;
+  font-size: 13px;
+  padding: 8px 13px;
+  width: fit-content;
+}
+nav,
+aside {
+  right: var(--gap);
+}
+button {
+  font: 800 20px system-ui;
+  color: white;
+  min-width: 46px;
+  height: 46px;
+  cursor: pointer;
+}
+button:hover,
+button:active,
+article button {
+  color: #102033;
+  background: var(--mint);
+}
+footer,
+#map,
+aside {
+  bottom: var(--gap);
+}
+#map {
+  width: 150px;
+  border: 3px solid #ffffffa6;
+  border-radius: 27px;
+}
+footer {
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 21px;
+  white-space: nowrap;
+}
+kbd {
+  background: white;
+  color: #132539;
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+aside {
+  text-align: right;
+  padding: 12px 20px;
+  color: var(--mint);
+  font-size: 14px;
+}
+em {
+  color: white;
+  font-size: 44px;
+  font-variant-numeric: tabular-nums;
+}
+main,
+#touch,
+aside:empty,
+footer:empty,
+#lap:empty {
+  display: none;
+}
+.paused main {
+  display: grid;
+  inset: 0;
+  background: #0b17347a;
+  place-items: center;
+  backdrop-filter: blur(6px);
+}
+article {
+  width: min(440px, 95vw);
+  padding: 25px;
+  max-height: 98vh;
+  overflow: auto;
+  touch-action: pan-y;
+}
+article button {
+  width: 100%;
+}
+article p {
+  font-weight: 500;
+  line-height: 1.5;
+}
+.mobile #touch {
+  display: flex;
+  bottom: 16px;
+  inset-inline: 10px;
+  justify-content: space-between;
+  pointer-events: none;
+  text-align: center;
+}
+#touch button {
+  pointer-events: auto;
+  margin: 2px;
+  opacity: 0.86;
+}
+.mobile #map {
+  display: none;
+}
+.mobile aside {
+  bottom: 135px;
+}
+.mobile footer {
+  bottom: 135px;
+  font-size: 11px;
+  padding: 9px;
+}
+@media (max-width: 700px), (max-height: 500px) {
+  body {
+    --gap: 9px;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  .bar,
+  #zone,
+  #lap {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  nav {
+    gap: 4px;
+  }
+  nav button {
+    min-width: 36px;
+    height: 37px;
+    font-size: 16px;
+  }
+  #map {
+    width: 85px;
+  }
+  aside {
+    padding: 6px;
+    font-size: 10px;
+  }
+  em {
+    font-size: 21px;
+  }
+  footer {
+    font-size: 10px;
+    padding: 9px;
+  }
+  .mobile aside {
+    bottom: auto;
+    top: 54px;
+  }
+}
+#shots,
+#air {
+  position: fixed;
+  bottom: 143px;
+  right: 22px;
+}
+#shots {
+  background: linear-gradient(120deg, #ffaf30, #ff5939);
+  font-size: 16px;
+  padding: 0 22px;
+  letter-spacing: 1px;
+  color: #1b1723;
+  transform: skew(-6deg);
+}
+#air button,
+.travel button {
+  font-size: 13px;
+  padding: 0 12px;
+  margin: 3px;
+  height: 34px;
+}
+.mobile #shots,
+.mobile #air {
+  bottom: 202px;
+}
+article {
+  font-size: 14px;
+}
+.travel button {
+  width: auto;
+  background: #27455b;
+  color: white;
+}
+.travel button:hover {
+  background: #337a85;
+}
+.logo {
+  letter-spacing: -1.3px;
+  font-weight: 1000;
+}
+aside {
+  border-right: 4px solid var(--mint);
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .mobile #shots,
+  .mobile #air {
+    bottom: 126px;
+    right: 8px;
+  }
+  .mobile footer {
+    bottom: 182px;
+  }
+  #air button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  article {
+    padding: 14px;
+  }
+}
+#zone,
+#lap {
+  letter-spacing: 0.2px;
+}
+#zone {
+  border-left: 3px solid #40f4c0;
+}
+@media (min-width: 900px) {
+  #map {
+    width: 139px;
+  }
+  .logo {
+    font-size: 25px;
+  }
+}
+@media (max-width: 520px) {
+  footer {
+    white-space: normal;
+    width: max-content;
+    max-width: 80vw;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .mobile aside {
+    max-width: 51vw;
+  }
+  .mobile #zone {
+    max-width: 50vw;
+  }
+}
