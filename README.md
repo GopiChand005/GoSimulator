@@ -1,68 +1,51 @@
-# GoSimulator • Skyline edition
+**GoSimulator** is an original, stylized low-poly 3D open-world sandbox game built with **Three.js**, **Vanilla JavaScript**, and **Vite**. Explore a vibrant city on foot, drive high-performance cars and motorbikes, race open-wheel F1 cars around a dedicated circuit, and fly passenger jets high above the skyline—all directly in your web browser with zero external 3D model dependencies.
 
-Extract the entire archive. Double-click Play.html in a current WebGL 2 browser such as Chrome or Edge. Enable hardware acceleration. The first key or tap unlocks sound. All model geometry, surface patterns, signs and audio are local. No internet connection is required for the standalone game.
+---
 
-## Your first drive
+## ✨ Key Features
 
-Start at the villa. Press E beside a vehicle. The closest one is named at the bottom. Look for the blue Bavaria M5-R Competition, orange Apex Chiron-X, Imperial Ghost-V12 and turquoise Bavaria RR-1000. The Apex wing rises above 90 km/h. Teal arrows are boost pads. Approach stunt ramps from the south to jump toward rooftops.
+- **Stylized Low-Poly 3D World:** Procedurally sculpted vehicles, smooth character rigs, custom canvas textures, soft shadows, and dynamic **Day / Sunset / Night** lighting (`T`).
+- **Dream Garage & Drivable Vehicles:**
+  - **Bavaria M5-R Competition:** Widebody sports sedan with aggressive styling and twin-turbo V8 synthesized audio.
+  - **Apex Chiron-X:** Two-tone aerodynamic hypercar built for extreme top speeds.
+  - **Imperial Ghost-V12:** Long-wheelbase prestige luxury saloon.
+  - **Bavaria RR-1000 & Classic Bullet-350 Bikes:** Lean-into-turn motorbikes featuring an interactive **SHOTS (Wheelie/Stunt)** boost button and distinct engine audio.
+- **F1 Racing Circuit:** Closed-loop asphalt circuit with red-and-white kerbs, grandstands, pit lane, live lap timer, and AI F1 racers.
+- **GopiAirlines International Airport:** Located right beside the F1 circuit—board the **GopiAirlines** passenger airliner (`E`), take off down the runway, and watch the F1 race from the sky.
+- **Custom City Landmarks:** Explore **My House**, **CHAPA INTERIORS**, **GOPI THE GREAT**, **JBREC**, and a central **Eiffel Tower** scenic plaza.
+- **Self-Contained Web Audio:** Dynamic multi-oscillator engine sounds, jet spool-up, horn, and stunt audio synthesized in real time via the Web Audio API.
 
-| Key | Action |
-| --- | --- |
-| WASD | Walk relative to camera or accelerate, brake, reverse and steer |
-| Shift | Sprint |
-| E | Enter nearest vehicle or exit on the ground |
-| Space | Jump on foot, brake while driving |
-| Q or SHOTS | Wheelie, exhaust burst and $75 on any bike, 3 second cooldown |
-| R | Reset vehicle to original location or return home on foot |
-| H / L | Horn / lights |
-| Mouse | Drag to orbit or click to lock the pointer where available |
-| T | Blend through day, sunset and night |
-| M | Toggle touch controls. Use the empty screen area to orbit |
-| ? or Esc | Controls or pause. Use the travel buttons on foot |
+---
 
-## Fast travel
+## 🎮 Controls
 
-Use these keys on foot or tap the corresponding pause menu buttons. Vehicles stay where you left them.
+| Action | Key / Input |
+| :--- | :--- |
+| **Move / Drive / Steer** | `W` `A` `S` `D` or `Arrow Keys` |
+| **Camera Look** | `Mouse` (Click screen to lock / drag) |
+| **Sprint / Throttle Boost** | `Shift` |
+| **Jump / Brake** | `Space` |
+| **Enter / Exit Vehicle or Plane** | `E` |
+| **Bike SHOTS (Wheelie Burst)** | `Q` or On-Screen **SHOTS** Button |
+| **Toggle Day / Sunset / Night** | `T` |
+| **Headlights / Horn** | `L` / `H` |
+| **Reset / Unstuck Vehicle** | `R` |
+| **Pause / Controls Help** | `ESC` / `?` |
 
-| Key | Destination |
-| --- | --- |
-| 1 | Villa and dream driveway |
-| 2 | GopiAirlines runway |
-| 3 | F1 starting grid |
-| 4 | Eiffel Plaza viewpoint |
-| 5 | CHAPA INTERIORS. Follow the street east for GOPI THE GREAT and JBREC |
-| 6 | RR-1000 parking spot |
-| 7 | Bullet-350 by the park |
+---
 
-## Take a flight
+## 🛠️ Tech Stack
 
-Press 2 on foot, then E. The jet faces east along runway 09. Tap Shift to taxi or hold Shift for takeoff. Hold W or Up above 83 km/h to raise the nose. Release to level off. S or Down lowers the nose. A/D steer or bank. Reduce power with Ctrl. Space cuts power and brakes. On touch, use + THR and − THR and the direction pad.
+- **3D Engine:** [Three.js](https://threejs.org) (WebGL procedural geometry & materials)
+- **Language:** JavaScript (ES Modules), HTML5, CSS3
+- **Audio:** Native Web Audio API synthesizer
+- **Build Tool:** [Vite](https://vite.dev)
 
-Bank right after takeoff to see the racetrack. For assisted landing press G or LAND above 1 m. The approach guides you onto the runway and reduces throttle to zero. For a manual landing, line up east or west, descend gently with S and brake after touchdown. R resets the aircraft. E is disabled in flight.
+---
 
-## Time trial
+## 🚀 Run Locally
 
-Press 3 on foot and enter the yellow open-wheel car. Cross the grid eastbound, turn left around both bends and return across the grid. Leaving the course resets the attempt. The best time persists when browser storage is available. Cash and coins are per session.
-
-## Development
-
-Use Node.js 22 or newer with npm. From this directory run
-
-```sh
-npm install
-npm run dev
-```
-
-Open the URL Vite prints. To run the flight tests and regenerate the standalone game and static hosting folder, use
-
-```sh
-node --test
-npm run build
-npm run preview
-```
-
-Serve dist/ on a static web host or open Play.html locally. The offline packer expects a single JS and CSS bundle. Three.js licensing is included in THREE-LICENSE.txt.
-
-## Design and performance
-
-The 500 × 500 city uses procedural geometry, canvas maps, instancing, distance-based merged actor meshes, capped pixel ratio and small physics substeps. Frame rate depends on GPU, resolution and browser. The engine voices are synthesized interpretations. Driving and flight use arcade physics. Traffic follows fixed routes. Pedestrians, props and other vehicles can overlap. Ground collision focuses on buildings and boundaries. The aircraft can pass through scenery and turns back at the map edge. The flight ceiling is 116 m.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com<your-username>/gosimulator.git
+   cd gosimulator
